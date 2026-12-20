@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>تماريني - بدون نت</title>
+<style>
+  :root {
+    --bg: #f4f7f6;
+    --surface: #ffffff;
+    --surface-2: #edf2f0;
+    --text: #162420;
+    --muted: #5a6f69;
+    --primary: #0f766e;
+    --primary-dark: #0b5751;
+    --primary-soft: #dff3f0;
+    --accent: #ea580c;
+    --accent-soft: #ffedd5;
+    --shoulder: #4f46e5;
+    --shoulder-soft: #e0e7ff;
+    --upper: #0284c7;
+    --upper-soft: #e0f2fe;
+    --lower: #be123c;
+    --lower-soft: #ffe4e6;
+    --border: #d8e3df;
+    --ok: #15803d;
+    --ok-soft: #dcfce7;
+    --shadow: 0 4px 16px rgba(15, 35, 30, 0.06);
+    --radius: 18px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 40px;
+  }
+
+  .app {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px;
+  }
+
+  /* Header */
+  .header {
+    background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #115e59 100%);
+    color: #ffffff;
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(15, 118, 110, 0.22);
+    margin-bottom: 14px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+  }
+
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    opacity: 0.9;
+  }
+
+  .offline-badge {
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .progress-box {
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .progress-stats {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #fef08a;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .streak-pill {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .btn-reset-day {
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-reset-day:active {
+    transform: scale(0.97);
+  }
+
+  /* Info / Tip banner */
+  .tip-banner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-right: 4px solid var(--accent);
+    border-radius: 14px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .tip-banner strong {
+    color: var(--text);
+  }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .tab .count {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+  }
+
+  .tab.active .count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+
+  /* Section header */
+  .list-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 2px 10px;
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .btn-start-first {
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border: none;
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Cards */
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+    position: relative;
+  }
+
+  .card:active {
+    transform: scale(0.985);
+  }
+
+  .card.done {
+    border-color: #86efac;
+    background: #f5fcf7;
+  }
+
+  .card-thumb {
+    width: 78px;
+    height: 62px;
+    border-radius: 13px;
+    background: #eef5f3;
+    border: 1px solid #d9e7e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .card-thumb svg {
+    width: 74px;
+    height: 54px;
+  }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .card.done .card-title {
+    color: var(--ok);
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .badge-full { background: var(--primary-soft); color: var(--primary-dark); }
+  .badge-upper { background: var(--upper-soft); color: #0369a1; }
+  .badge-lower { background: var(--lower-soft); color: #9f1239; }
+  .badge-shoulder { background: var(--shoulder-soft); color: #3730a3; }
+
+  .badge-reps {
+    background: var(--surface-2);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .card-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .check-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    background: #fff;
+    color: transparent;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .card.done .check-btn {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  /* Shoulder warning */
+  .shoulder-note {
+    background: #eef2ff;
+    border: 1.5px solid #c7d2fe;
+    color: #312e81;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 13px;
+    margin-bottom: 12px;
+    display: none;
+  }
+
+  .shoulder-note.show {
+    display: block;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 22, 18, 0.62);
+    z-index: 100;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    background: var(--surface);
+    width: 100%;
+    max-width: 680px;
+    max-height: 94vh;
+    border-radius: 24px 24px 0 0;
+    overflow-y: auto;
+    padding: 14px 16px 24px;
+    animation: slideUp 0.22s ease;
+  }
+
+  @media (min-width: 680px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 16px;
+    }
+    .modal {
+      border-radius: 24px;
+      max-height: 90vh;
+    }
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(36px); opacity: 0.7; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .modal-handle {
+    width: 44px;
+    height: 5px;
+    background: #d1dbd8;
+    border-radius: 999px;
+    margin: 0 auto 12px;
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+
+  .modal-subtitle {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .btn-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: none;
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  /* Animation Stage */
+  .stage {
+    background: linear-gradient(180deg, #f0f9f7 0%, #e4f2ef 100%);
+    border: 1.5px solid #cde3de;
+    border-radius: 18px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .stage svg {
+    width: 100%;
+    max-width: 300px;
+    height: 156px;
+  }
+
+  .stage-caption {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-top: 2px;
+  }
+
+  /* Specs */
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .spec {
+    background: var(--surface-2);
+    border-radius: 13px;
+    padding: 9px 8px;
+    text-align: center;
+  }
+
+  .spec .lbl {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .spec .val {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+
+  /* Timer Box */
+  .timer-box {
+    background: #102a26;
+    color: #fff;
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+
+  .timer-label {
+    font-size: 12px;
+    color: #a7f3d0;
+    font-weight: 700;
+  }
+
+  .timer-display {
+    font-size: 42px;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    margin: 4px 0 10px;
+    line-height: 1.1;
+  }
+
+  .timer-bar-wrap {
+    width: 100%;
+    height: 7px;
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .timer-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: #34d399;
+    transition: width 0.25s linear;
+  }
+
+  .timer-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+
+  .btn-timer {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 800;
+    font-family: inherit;
+    cursor: pointer;
+    flex: 1;
+    max-width: 150px;
+  }
+
+  .btn-timer-start {
+    background: #10b981;
+    color: #052e22;
+  }
+
+  .btn-timer-start.running {
+    background: #f59e0b;
+    color: #291802;
+  }
+
+  .btn-timer-reset {
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+
+  .btn-timer-rest {
+    background: #38bdf8;
+    color: #082f49;
+  }
+
+  /* Steps */
+  .section-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  .section-box h3 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .steps {
+    margin: 0;
+    padding-right: 20px;
+    font-size: 13.5px;
+    color: #243832;
+  }
+
+  .steps li {
+    margin-bottom: 6px;
+  }
+
+  .steps li:last-child {
+    margin-bottom: 0;
+  }
+
+  .mistake-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    color: #7c2d12;
+  }
+
+  .mistake-box h3 {
+    color: #9a3412;
+  }
+
+  .mistake-box p {
+    margin: 0;
+    font-size: 13px;
+  }
+
+  /* Modal bottom actions */
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .btn-done {
+    flex: 2;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 800;
+    font-family: inherit;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .btn-done.completed {
+    background: var(--ok);
+  }
+
+  .btn-nav {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    font-family: inherit;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .btn-nav:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    z-index: 200;
+    opacity: 0;
+    transition: all 0.25s ease;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  /* ===== SVG Exercise Animations ===== */
+  .mat { stroke: #0f766e; stroke-width: 4; stroke-linecap: round; opacity: 0.35; }
+  .body-line { stroke: #134e4a; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .body-alt { stroke: #0d9488; stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .head-fill { fill: #134e4a; }
+  .target-dot { fill: #ea580c; opacity: 0.9; }
+  .guide-arrow { stroke: #ea580c; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 3; }
+
+  @keyframes pulseTarget {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.25); opacity: 0.4; }
+  }
+  .pulse { transform-box: fill-box; transform-origin: center; animation: pulseTarget 1.4s ease-in-out infinite; }
+
+  @keyframes plankBreath {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.5px); }
+  }
+  .anim-plank { animation: plankBreath 1.8s ease-in-out infinite; }
+
+  @keyframes climberLegA {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-28deg) translate(-8px, -4px); }
+  }
+  @keyframes climberLegB {
+    0%, 100% { transform: rotate(-28deg) translate(-8px, -4px); }
+    50% { transform: rotate(0deg); }
+  }
+  .anim-climb-a { transform-origin: 120px 68px; animation: climberLegA 1s ease-in-out infinite; }
+  .anim-climb-b { transform-origin: 120px 68px; animation: climberLegB 1s ease-in-out infinite; }
+
+  @keyframes crunchUp {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-26deg); }
+  }
+  .anim-crunch { transform-origin: 112px 92px; animation: crunchUp 1.8s ease-in-out infinite; }
+
+  @keyframes reachUp {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-30deg); }
+  }
+  .anim-reach { transform-origin: 110px 92px; animation: reachUp 1.6s ease-in-out infinite; }
+
+  @keyframes legRaiseAnim {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(-68deg); }
+  }
+  .anim-legraise { transform-origin: 122px 92px; animation: legRaiseAnim 2.2s ease-in-out infinite; }
+
+  @keyframes flutterA {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(-28deg); }
+  }
+  @keyframes flutterB {
+    0%, 100% { transform: rotate(-28deg); }
+    50% { transform: rotate(-8deg); }
+  }
+  .anim-flut-a { transform-origin: 122px 92px; animation: flutterA 0.75s ease-in-out infinite; }
+  .anim-flut-b { transform-origin: 122px 92px; animation: flutterB 0.75s ease-in-out infinite; }
+
+  @keyframes revCrunch {
+    0%, 100% { transform: rotate(0deg) translateY(0); }
+    50% { transform: rotate(-34deg) translateY(-4px); }
+  }
+  .anim-revcrunch { transform-origin: 118px 92px; animation: revCrunch 1.9s ease-in-out infinite; }
+
+  @keyframes swaySide {
+    0%, 100% { transform: rotate(-10deg); }
+    50% { transform: rotate(10deg); }
+  }
+  .anim-sway { transform-origin: 120px 96px; animation: swaySide 1.5s ease-in-out infinite; }
+
+  @keyframes bikeLegA {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(-55deg); }
+  }
+  @keyframes bikeLegB {
+    0%, 100% { transform: rotate(-55deg); }
+    50% { transform: rotate(-12deg); }
+  }
+  .anim-bike-a { transform-origin: 122px 92px; animation: bikeLegA 1.1s ease-in-out infinite; }
+  .anim-bike-b { transform-origin: 122px 92px; animation: bikeLegB 1.1s ease-in-out infinite; }
+
+  @keyframes rollShoulder {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(0, -8px); }
+    50% { transform: translate(5px, -6px); }
+    75% { transform: translate(4px, 2px); }
+    100% { transform: translate(0, 0); }
+  }
+  .anim-roll { animation: rollShoulder 2s linear infinite; }
+
+  @keyframes stretchPull {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-8px); }
+  }
+  .anim-stretch { animation: stretchPull 2.4s ease-in-out infinite; }
+
+  @keyframes pendulumSwing {
+    0%, 100% { transform: rotate(-22deg); }
+    50% { transform: rotate(22deg); }
+  }
+  .anim-pendulum { transform-origin: 112px 58px; animation: pendulumSwing 1.8s ease-in-out infinite; }
+
+  @keyframes squeezeLeft {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(7px); }
+  }
+  @keyframes squeezeRight {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-7px); }
+  }
+  .anim-sq-l { animation: squeezeLeft 2s ease-in-out infinite; }
+  .anim-sq-r { animation: squeezeRight 2s ease-in-out infinite; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">💪</div>
+        <div>
+          <h1>تماريني</h1>
+          <p>نزول البطن وتخفيف آلام الأكتاف</p>
+        </div>
+      </div>
+      <div class="offline-badge">يعمل بدون نت</div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-stats">
+        <span id="progressText">إنجاز النهاردة: 0 من 14</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="header-actions">
+        <span class="streak-pill" id="streakText">🔥 أيام متتالية: 0</span>
+        <button class="btn-reset-day" id="resetDayBtn" type="button">تصفير اليوم</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="tip-banner">
+    <span>💡</span>
+    <div>
+      <strong>معلومة مهمة:</strong> التمارين بتشد وتقوي البطن، ومعاها <strong>المشي اليومي وتقليل السكر والمقليات</strong> هما اللي بينزلوا الدهون أسرع.
+    </div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="أقسام التمارين">
+    <button class="tab active" data-cat="all" type="button">الكل <span class="count" id="c-all">14</span></button>
+    <button class="tab" data-cat="full" type="button">البطن الكاملة <span class="count" id="c-full">4</span></button>
+    <button class="tab" data-cat="upper" type="button">البطن العلوية <span class="count" id="c-upper">3</span></button>
+    <button class="tab" data-cat="lower" type="button">البطن السفلية <span class="count" id="c-lower">3</span></button>
+    <button class="tab" data-cat="shoulder" type="button">آلام الأكتاف <span class="count" id="c-shoulder">4</span></button>
+  </nav>
+
+  <div class="shoulder-note" id="shoulderNote">
+    <strong>تنبيه للأكتاف:</strong> اعملي التمارين دي بهدوء ومن غير شد زيادة. لو ظهر ألم حاد أو تنميل، وقفي فورًا ويفضّل استشارة دكتور.
+  </div>
+
+  <div class="list-meta">
+    <span id="listTitle">كل التمارين (14)</span>
+    <button class="btn-start-first" id="startFirstBtn" type="button">ابدئي باللي عليه الدور ▶</button>
+  </div>
+
+  <main class="grid" id="exerciseGrid"></main>
+
+</div>
+
+<!-- Exercise Detail Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <div>
+        <span class="badge" id="modalBadge"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <p class="modal-subtitle" id="modalSubtitle"></p>
+      </div>
+      <button class="btn-close" id="closeModalBtn" type="button" aria-label="إغلاق">✕</button>
+    </div>
+
+    <div class="stage">
+      <div id="modalStageSvg" style="width:100%;display:flex;justify-content:center;"></div>
+      <div class="stage-caption">توضيح متحرك للحركة (يشتغل بدون نت)</div>
+    </div>
+
+    <div class="specs">
+      <div class="spec">
+        <div class="lbl">المجموعات</div>
+        <div class="val" id="modalSets"></div>
+      </div>
+      <div class="spec">
+        <div class="lbl">التكرار / الوقت</div>
+        <div class="val" id="modalReps"></div>
+      </div>
+      <div class="spec">
+        <div class="lbl">المستوى</div>
+        <div class="val" id="modalLevel"></div>
+      </div>
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-label" id="timerLabel">مؤقت التمرين</div>
+      <div class="timer-display" id="timerDisplay">00:30</div>
+      <div class="timer-bar-wrap">
+        <div class="timer-bar-fill" id="timerBarFill"></div>
+      </div>
+      <div class="timer-controls">
+        <button class="btn-timer btn-timer-start" id="timerStartBtn" type="button">ابدأ ▶</button>
+        <button class="btn-timer btn-timer-rest" id="timerRestBtn" type="button">راحة 20ث</button>
+        <button class="btn-timer btn-timer-reset" id="timerResetBtn" type="button">إعادة</button>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>إزاي تعمليه صح:</h3>
+      <ol class="steps" id="modalSteps"></ol>
+    </div>
+
+    <div class="section-box mistake-box">
+      <h3>خلي بالك من الغلطة دي:</h3>
+      <p id="modalMistake"></p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-nav" id="prevExBtn" type="button">← السابق</button>
+      <button class="btn-done" id="modalDoneBtn" type="button">تمام، خلصت التمرين ✓</button>
+      <button class="btn-nav" id="nextExBtn" type="button">التالي →</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  const CAT_INFO = {
+    all: { label: 'كل التمارين', badge: '' },
+    full: { label: 'البطن الكاملة', badge: 'badge-full' },
+    upper: { label: 'البطن العلوية', badge: 'badge-upper' },
+    lower: { label: 'البطن السفلية', badge: 'badge-lower' },
+    shoulder: { label: 'آلام الأكتاف', badge: 'badge-shoulder' }
+  };
+
+  function getSvg(type) {
+    const svgs = {
+      plank: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="104" x2="222" y2="104" class="mat"/>
+          <g class="anim-plank">
+            <line x1="68" y1="68" x2="176" y2="82" class="body-line"/>
+            <line x1="72" y1="69" x2="68" y2="100" class="body-alt"/>
+            <line x1="68" y1="100" x2="88" y2="100" class="body-alt"/>
+            <line x1="176" y1="82" x2="188" y2="100" class="body-line"/>
+            <circle cx="52" cy="60" r="11" class="head-fill"/>
+            <ellipse cx="122" cy="77" rx="14" ry="6" class="target-dot pulse"/>
+          </g>
+        </svg>`,
+      climber: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="104" x2="222" y2="104" class="mat"/>
+          <line x1="66" y1="54" x2="122" y2="68" class="body-line"/>
+          <line x1="72" y1="56" x2="64" y2="100" class="body-alt"/>
+          <circle cx="52" cy="46" r="10.5" class="head-fill"/>
+          <g class="anim-climb-a">
+            <line x1="122" y1="68" x2="172" y2="96" class="body-line"/>
+          </g>
+          <g class="anim-climb-b">
+            <line x1="122" y1="68" x2="168" y2="96" class="body-alt"/>
+          </g>
+          <circle cx="102" cy="66" r="6" class="target-dot pulse"/>
+        </svg>`,
+      heeltouch: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="108" x2="222" y2="108" class="mat"/>
+          <g class="anim-sway">
+            <circle cx="120" cy="36" r="12" class="head-fill"/>
+            <path d="M98 56 Q120 48 142 56 L136 96 L104 96 Z" fill="#134e4a"/>
+            <line x1="98" y1="58" x2="82" y2="94" class="body-alt"/>
+            <line x1="142" y1="58" x2="158" y2="94" class="body-alt"/>
+          </g>
+          <circle cx="78" cy="100" r="6" fill="#0d9488"/>
+          <circle cx="162" cy="100" r="6" fill="#0d9488"/>
+          <circle cx="120" cy="78" r="8" class="target-dot pulse"/>
+        </svg>`,
+      bicycle: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <g class="anim-crunch">
+            <line x1="114" y1="92" x2="66" y2="82" class="body-line"/>
+            <circle cx="52" cy="76" r="10.5" class="head-fill"/>
+            <line x1="68" y1="80" x2="92" y2="66" class="body-alt"/>
+          </g>
+          <g class="anim-bike-a">
+            <polyline points="122,92 152,66 178,78" class="body-line"/>
+          </g>
+          <g class="anim-bike-b">
+            <polyline points="122,92 156,74 186,86" class="body-alt"/>
+          </g>
+          <circle cx="102" cy="86" r="7" class="target-dot pulse"/>
+        </svg>`,
+      crunch: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <g class="anim-crunch">
+            <line x1="112" y1="92" x2="64" y2="92" class="body-line"/>
+            <circle cx="48" cy="88" r="10.5" class="head-fill"/>
+            <line x1="64" y1="90" x2="54" y2="70" class="body-alt"/>
+          </g>
+          <polyline points="112,92 152,58 182,102" class="body-line"/>
+          <circle cx="96" cy="84" r="7.5" class="target-dot pulse"/>
+        </svg>`,
+      reachthrough: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <g class="anim-reach">
+            <line x1="110" y1="92" x2="64" y2="90" class="body-line"/>
+            <circle cx="48" cy="84" r="10.5" class="head-fill"/>
+            <line x1="68" y1="86" x2="122" y2="72" class="body-alt"/>
+          </g>
+          <polyline points="110,92 150,58 180,102" class="body-line"/>
+          <path d="M96 62 L130 56" class="guide-arrow"/>
+          <circle cx="95" cy="82" r="7" class="target-dot pulse"/>
+        </svg>`,
+      toetouch: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <line x1="126" y1="92" x2="132" y2="26" class="body-line"/>
+          <g class="anim-reach">
+            <line x1="126" y1="92" x2="74" y2="92" class="body-line"/>
+            <circle cx="58" cy="86" r="10.5" class="head-fill"/>
+            <line x1="78" y1="86" x2="124" y2="42" class="body-alt"/>
+          </g>
+          <circle cx="106" cy="86" r="7.5" class="target-dot pulse"/>
+        </svg>`,
+      legraise: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <circle cx="46" cy="88" r="10.5" class="head-fill"/>
+          <line x1="60" y1="92" x2="122" y2="92" class="body-line"/>
+          <line x1="68" y1="94" x2="108" y2="100" class="body-alt"/>
+          <g class="anim-legraise">
+            <line x1="122" y1="92" x2="188" y2="92" class="body-line"/>
+          </g>
+          <path d="M180 78 Q174 52 146 38" class="guide-arrow"/>
+          <circle cx="114" cy="86" r="7.5" class="target-dot pulse"/>
+        </svg>`,
+      flutter: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <circle cx="46" cy="88" r="10.5" class="head-fill"/>
+          <line x1="60" y1="92" x2="122" y2="92" class="body-line"/>
+          <g class="anim-flut-a">
+            <line x1="122" y1="92" x2="192" y2="92" class="body-line"/>
+          </g>
+          <g class="anim-flut-b">
+            <line x1="122" y1="92" x2="192" y2="92" class="body-alt"/>
+          </g>
+          <circle cx="114" cy="84" r="7.5" class="target-dot pulse"/>
+        </svg>`,
+      reversecrunch: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="18" y1="106" x2="222" y2="106" class="mat"/>
+          <circle cx="46" cy="88" r="10.5" class="head-fill"/>
+          <line x1="60" y1="92" x2="118" y2="92" class="body-line"/>
+          <line x1="66" y1="94" x2="106" y2="100" class="body-alt"/>
+          <g class="anim-revcrunch">
+            <polyline points="118,92 146,56 178,64" class="body-line"/>
+          </g>
+          <circle cx="112" cy="86" r="8" class="target-dot pulse"/>
+        </svg>`,
+      shoulderroll: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <circle cx="120" cy="34" r="14" class="head-fill"/>
+          <rect x="96" y="54" width="48" height="58" rx="14" fill="#134e4a"/>
+          <g class="anim-roll">
+            <circle cx="92" cy="60" r="8" fill="#0d9488"/>
+            <line x1="92" y1="62" x2="84" y2="98" class="body-alt"/>
+          </g>
+          <g class="anim-roll">
+            <circle cx="148" cy="60" r="8" fill="#0d9488"/>
+            <line x1="148" y1="62" x2="156" y2="98" class="body-alt"/>
+          </g>
+          <circle cx="92" cy="58" r="6" class="target-dot pulse"/>
+          <circle cx="148" cy="58" r="6" class="target-dot pulse"/>
+          <path d="M72 52 A14 14 0 1 1 82 40" class="guide-arrow"/>
+          <path d="M168 52 A14 14 0 1 0 158 40" class="guide-arrow"/>
+        </svg>`,
+      crossstretch: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <circle cx="120" cy="34" r="14" class="head-fill"/>
+          <rect x="96" y="54" width="48" height="58" rx="14" fill="#134e4a"/>
+          <g class="anim-stretch">
+            <line x1="146" y1="62" x2="84" y2="70" class="body-alt"/>
+            <line x1="94" y1="64" x2="112" y2="86" class="body-line"/>
+            <line x1="112" y1="86" x2="112" y2="62" class="body-line"/>
+          </g>
+          <circle cx="146" cy="62" r="8" class="target-dot pulse"/>
+          <path d="M100 84 L82 84" class="guide-arrow"/>
+        </svg>`,
+      pendulum: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <line x1="20" y1="112" x2="220" y2="112" class="mat"/>
+          <line x1="154" y1="112" x2="154" y2="62" class="body-line"/>
+          <line x1="154" y1="62" x2="110" y2="54" class="body-line"/>
+          <circle cx="96" cy="48" r="11" class="head-fill"/>
+          <g class="anim-pendulum">
+            <line x1="112" y1="58" x2="112" y2="98" class="body-alt"/>
+            <circle cx="112" cy="99" r="4.5" fill="#0d9488"/>
+          </g>
+          <circle cx="112" cy="58" r="7" class="target-dot pulse"/>
+          <path d="M90 96 Q112 108 134 96" class="guide-arrow"/>
+        </svg>`,
+      scapular: `
+        <svg viewBox="0 0 240 130" aria-hidden="true">
+          <circle cx="120" cy="34" r="14" class="head-fill"/>
+          <rect x="94" y="54" width="52" height="58" rx="14" fill="#134e4a"/>
+          <g class="anim-sq-l">
+            <rect x="102" y="66" width="12" height="24" rx="5" fill="#2dd4bf"/>
+          </g>
+          <g class="anim-sq-r">
+            <rect x="126" y="66" width="12" height="24" rx="5" fill="#2dd4bf"/>
+          </g>
+          <circle cx="120" cy="78" r="6" class="target-dot pulse"/>
+          <path d="M84 78 L98 78" class="guide-arrow"/>
+          <path d="M156 78 L142 78" class="guide-arrow"/>
+        </svg>`
+    };
+    return svgs[type] || svgs.plank;
+  }
+
+  const EXERCISES = [
+    {
+      id: 'plank',
+      cat: 'full',
+      title: 'تمرين البلانك',
+      subtitle: 'بيشد عضلات البطن كلها والظهر',
+      sets: '3 مجموعات',
+      reps: '30 ثانية',
+      seconds: 30,
+      level: 'متوسط',
+      svg: 'plank',
+      steps: [
+        'انزلي على ساعديكِ وأطراف رجليكِ على الأرض.',
+        'خلي جسمكِ في خط مستقيم من الرأس لحد الكعبين.',
+        'شدي بطنكِ لجوه وتنفسي بهدوء من غير ما تكتمي نفسك.',
+        'لو حسيتي بصعوبة في البداية، اسندي ركبتيكِ على الأرض.'
+      ],
+      mistake: 'متخليش وسطك ينزل لتحت أو يرفع لفوق زيادة عن اللازم عشان ميحصلش وجع في أسفل الظهر.'
+    },
+    {
+      id: 'climber',
+      cat: 'full',
+      title: 'تسلق الجبل',
+      subtitle: 'حرق سريع وشد للبطن الكاملة',
+      sets: '3 مجموعات',
+      reps: '30 ثانية',
+      seconds: 30,
+      level: 'متوسط',
+      svg: 'climber',
+      steps: [
+        'ابدئي في وضع البلانك على إيديكِ (تحت الكتفين مباشرة).',
+        'اسحبي الركبة اليمين ناحية صدرك وبعدين رجعيها.',
+        'كرري مع الركبة الشمال بالتبادل بسرعة مناسبة لكِ.',
+        'خلي بطنك مشدودة طول الوقت ونفسك منتظم.'
+      ],
+      mistake: 'متنطيش بالحوض لفوق زيادة، خلي ضهرك ثابت ومفرود.'
+    },
+    {
+      id: 'heeltouch',
+      cat: 'full',
+      title: 'لمس الكعبين',
+      subtitle: 'يشد الجوانب ومحيط البطن',
+      sets: '3 مجموعات',
+      reps: '15 لكل جنب',
+      seconds: 40,
+      level: 'سهل',
+      svg: 'heeltouch',
+      steps: [
+        'استلقي على ظهرك وتني ركبتيك مع تثبيت قدميكِ على الأرض.',
+        'ارفعي كتفيكِ رفع خفيف عن الأرض.',
+        'ميلي بجذعك يمين لحد ما إيدك اليمين تلمس كعبك اليمين.',
+        'ارجعي للمنتصف وكرري على الشمال بالتبادل.'
+      ],
+      mistake: 'متشدّيش رقبتك للأمام؛ الحركة بتطلع من جوانب البطن مش من الرقبة.'
+    },
+    {
+      id: 'bicycle',
+      cat: 'full',
+      title: 'الدراجة الهوائية',
+      subtitle: 'ممتاز للبطن العلوية والسفلية والجوانب',
+      sets: '3 مجموعات',
+      reps: '12 لكل جنب',
+      seconds: 40,
+      level: 'متوسط',
+      svg: 'bicycle',
+      steps: [
+        'استلقي على ظهرك وحطي إيديكِ ورا راسك بلطف من غير شد.',
+        'ارفعي رجليكِ وتني الركبتين بزاوية 90 درجة.',
+        'قرّبي كوعك اليمين ناحية الركبة الشمال مع فرد الرجل اليمين.',
+        'بدلي بهدوء بين الجنبين زي حركة البدال.'
+      ],
+      mistake: 'متستعجليش في الحركة؛ البطء والتركيز في الشد بيعملوا نتيجة أقوى بكتير.'
+    },
+    {
+      id: 'crunch',
+      cat: 'upper',
+      title: 'الكرانش البسيط',
+      subtitle: 'الأساس لشد البطن العلوية',
+      sets: '3 مجموعات',
+      reps: '15 عدة',
+      seconds: 40,
+      level: 'سهل',
+      svg: 'crunch',
+      steps: [
+        'استلقي على ظهرك وتني ركبتيك مع تثبيت القدمين على الأرض.',
+        'حطي إيديكِ متقاطعة على صدرك أو جنب ودنكِ.',
+        'ارفعي أكتافك وأعلى ظهرك بس عن الأرض مع الزفير.',
+        'اثبتي ثانية فوق وبعدين انزلي ببطء مع الشهيق.'
+      ],
+      mistake: 'متسحبيش رقبتك بإيديكِ؛ بصي لفوق على السقف طول التمرين.'
+    },
+    {
+      id: 'reachthrough',
+      cat: 'upper',
+      title: 'لمس الركبة من الاستلقاء',
+      subtitle: 'تركيز عالي على الجزء العلوي من البطن',
+      sets: '3 مجموعات',
+      reps: '12 عدة',
+      seconds: 35,
+      level: 'سهل',
+      svg: 'reachthrough',
+      steps: [
+        'استلقي على ظهرك وتني ركبتيكِ مع رفع الذراعين لقدام.',
+        'خدي نفس وبعدين طلّعيه وانتي بترفعي الجزء العلوي.',
+        'حاولي توصلي بكفوف إيدك لحد ركبتيكِ.',
+        'انزلي ببطء مع الحفاظ على شد البطن.'
+      ],
+      mistake: 'متسيبيش كتافك تخبط في الأرض بسرعة؛ النزول البطيء نص التمرين.'
+    },
+    {
+      id: 'toetouch',
+      cat: 'upper',
+      title: 'لمس أطراف الأصابع',
+      subtitle: 'يقوّي البطن العلوية بفاعلية',
+      sets: '3 مجموعات',
+      reps: '12 عدة',
+      seconds: 35,
+      level: 'متوسط',
+      svg: 'toetouch',
+      steps: [
+        'استلقي على ظهرك وارفعي رجليكِ مستقيمتين ناحية السقف.',
+        'ارفعي إيديكِ لقدام في اتجاه أصابع رجليكِ.',
+        'ارفعي كتفيكِ عن الأرض وحاولي تلمسي كاحلك أو أطراف أصابعك.',
+        'انزلي ببطء وكرري بنفس الهدوء.'
+      ],
+      mistake: 'لو مش قادرة تفردي رجليكِ على الآخر، اتني الركبة تانية بسيطة من غير ما تشدي ظهرك.'
+    },
+    {
+      id: 'legraise',
+      cat: 'lower',
+      title: 'رفع الرجلين',
+      subtitle: 'من أقوى تمارين البطن السفلية',
+      sets: '3 مجموعات',
+      reps: '12 عدة',
+      seconds: 40,
+      level: 'متوسط',
+      svg: 'legraise',
+      steps: [
+        'استلقي على ظهرك وحطي كفوف إيديكِ تحت أسفل الظهر للدعم.',
+        'افردي رجليكِ جنب بعض وارفعيهم لحد زاوية 90 درجة.',
+        'نزليهم ببطء جدًا ناحية الأرض من غير ما يلمسوا الأرض.',
+        'ارفعيهم تاني مع الزفير وشدي أسفل بطنك.'
+      ],
+      mistake: 'لو حسيتي بوجع أو تقوس في أسفل الظهر، اتني ركبتيكِ شوية أو انزلي لنص المسافة بس.'
+    },
+    {
+      id: 'flutter',
+      cat: 'lower',
+      title: 'ركلة المقص (Flutter Kicks)',
+      subtitle: 'يشغّل أسفل البطن باستمرار',
+      sets: '3 مجموعات',
+      reps: '30 ثانية',
+      seconds: 30,
+      level: 'متوسط',
+      svg: 'flutter',
+      steps: [
+        'استلقي على ظهرك وحطي إيديكِ تحت أسفل الظهر أو جنبك.',
+        'ارفعي رجليكِ شوية صغيرة عن الأرض.',
+        'حركيهم فوق وتحت بالتبادل زي حركة السباحة.',
+        'حافظي على أسفل ظهرك لازق في الأرض طول الوقت.'
+      ],
+      mistake: 'متتكتميش نفسك أثناء التمرين؛ اتنفسي بانتظام وبطء.'
+    },
+    {
+      id: 'reversecrunch',
+      cat: 'lower',
+      title: 'الكرانش العكسي',
+      subtitle: 'مباشر ومريح لأسفل البطن والظهر',
+      sets: '3 مجموعات',
+      reps: '12 عدة',
+      seconds: 35,
+      level: 'سهل',
+      svg: 'reversecrunch',
+      steps: [
+        'استلقي على ظهرك واثني ركبتيكِ لفوق بزاوية 90 درجة.',
+        'حطي ذراعيكِ مفرودين جنبك على الأرض للثبات.',
+        'اسحبي ركبتيكِ ناحية صدرك مع رفع الحوض رفعة بسيطة.',
+        'ارجعي بالراحة لنقطة البداية من غير مرجحة.'
+      ],
+      mistake: 'متستعمليش زقة الرجلين للسرعة؛ خلي الحركة من عضلات البطن السفلية.'
+    },
+    {
+      id: 'shoulderroll',
+      cat: 'shoulder',
+      title: 'تدوير الكتفين',
+      subtitle: 'يفك الشد والتصلب في الكتف والرقبة',
+      sets: 'مجموعتان',
+      reps: '45 ثانية',
+      seconds: 45,
+      level: 'مريح جدًا',
+      svg: 'shoulderroll',
+      steps: [
+        'اقعدي أو اقفي بظهر مفرود وذراعين مسترخيتين جنبك.',
+        'ارفعي كتفيكِ لفوق ناحية ودنك بهدوء.',
+        'لفيهم لورا وبعدين لتحت في حركة دائرية بطيئة.',
+        'اعملي نص الوقت لورا والنص التاني لقدام.'
+      ],
+      mistake: 'متعصريش الكتف أو تتشنجي؛ خلي الحركة ناعمة وبسيطة مع نفس عميق.'
+    },
+    {
+      id: 'crossstretch',
+      cat: 'shoulder',
+      title: 'إطالة الكتف عبر الصدر',
+      subtitle: 'يخفف شد الكتف الجانبي والخلفي',
+      sets: 'مجموعتان',
+      reps: '30 ثانية لكل جنب',
+      seconds: 30,
+      level: 'سهل',
+      svg: 'crossstretch',
+      steps: [
+        'مدّي ذراعك اليمين بالعرض قدام صدرك.',
+        'بالإيد الشمال، اسندي ذراعك اليمين واسحبيه ناحية جسمك بلطف.',
+        'اثبتي 30 ثانية مع تنفس هادئ ومن غير ألم.',
+        'بدّلي وكرري نفس الإطالة على الكتف الشمال.'
+      ],
+      mistake: 'متسحبيش من فوق مفصل الكوع مباشرة وبقوة؛ لازم الإطالة تبقى مريحة مش مؤلمة.'
+    },
+    {
+      id: 'pendulum',
+      cat: 'shoulder',
+      title: 'تمرين البندول للكتف',
+      subtitle: 'أفضل تمرين لطيف لآلام وتيبّس الكتف',
+      sets: 'مجموعتان',
+      reps: '30 ثانية لكل جنب',
+      seconds: 30,
+      level: 'مريح جدًا',
+      svg: 'pendulum',
+      steps: [
+        'اميلي بجسمك لقدام شوية واسندي إيدك السليمة على ترابيزة أو كرسي.',
+        'سيبي الذراع اللي فيه ألم يتدلى لتحت وهو مسترخي خالص.',
+        'حركي جسمك حركة خفيفة تخلي ذراعك يتمرجح قدام وورا أو دايرة صغيرة.',
+        'كرري 30 ثانية وبدّلي لو محتاجة للكتف التاني.'
+      ],
+      mistake: 'متشغليش عضلة الكتف عشان تحركي الذراع؛ خلي الجاذبية هي اللي تحركه بالراحة.'
+    },
+    {
+      id: 'scapular',
+      cat: 'shoulder',
+      title: 'ضم لوحي الكتف للخلف',
+      subtitle: 'يقوي أعلى الظهر ويقلل انحناء وألم الكتف',
+      sets: '3 مجموعات',
+      reps: '12 عدة',
+      seconds: 40,
+      level: 'سهل',
+      svg: 'scapular',
+      steps: [
+        'اقعدي أو اقفي بظهر مستقيم ورقبة مرتاحة.',
+        'ارجعي بكتفيكِ لورا كأنك بتضمي لوحين الكتف في نص الظهر.',
+        'اثبتي في الوضع ده 3 إلى 5 ثواني وانتي بتتنفسي طبيعي.',
+        'سيبي الكتفين يرتاحوا وكرري 12 مرة.'
+      ],
+      mistake: 'متردّيش كتافك لفوق ناحية ودنك؛ الضم يكون لورا ولتحت شوية.'
+    }
+  ];
+
+  // Storage helpers
+  const STORE_KEY = 'tamarini_offline_v1';
+  function getTodayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          return {
+            days: parsed.days || {}
+          };
+        }
+      }
+    } catch (e) {}
+    return { days: {} };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  let state = loadState();
+  const todayKey = getTodayKey();
+  if (!Array.isArray(state.days[todayKey])) {
+    state.days[todayKey] = [];
+  }
+
+  function getDoneSet() {
+    return new Set(state.days[todayKey] || []);
+  }
+
+  function toggleDone(id) {
+    const done = getDoneSet();
+    if (done.has(id)) {
+      done.delete(id);
+      showToast('تم إلغاء تحديد التمرين');
+    } else {
+      done.add(id);
+      showToast('برافو! التمرين اتحسبلك النهاردة ✅');
+    }
+    state.days[todayKey] = Array.from(done);
+    saveState();
+    renderProgress();
+    renderList();
+    if (activeExId === id) {
+      updateModalDoneBtn();
+    }
+  }
+
+  function calcStreak() {
+    let streak = 0;
+    const d = new Date();
+    for (let i = 0; i < 365; i++) {
+      const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      const list = state.days[k];
+      if (Array.isArray(list) && list.length > 0) {
+        streak++;
+      } else if (i === 0) {
+        // today empty doesn't break yesterday's streak yet
+      } else {
+        break;
+      }
+      d.setDate(d.getDate() - 1);
+    }
+    return streak;
+  }
+
+  // UI refs
+  const grid = document.getElementById('exerciseGrid');
+  const tabsEl = document.getElementById('tabs');
+  const listTitle = document.getElementById('listTitle');
+  const shoulderNote = document.getElementById('shoulderNote');
+  const progressText = document.getElementById('progressText');
+  const progressPct = document.getElementById('progressPct');
+  const progressFill = document.getElementById('progressFill');
+  const streakText = document.getElementById('streakText');
+  const resetDayBtn = document.getElementById('resetDayBtn');
+  const startFirstBtn = document.getElementById('startFirstBtn');
+
+  // Modal refs
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const modalBadge = document.getElementById('modalBadge');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSubtitle = document.getElementById('modalSubtitle');
+  const modalStageSvg = document.getElementById('modalStageSvg');
+  const modalSets = document.getElementById('modalSets');
+  const modalReps = document.getElementById('modalReps');
+  const modalLevel = document.getElementById('modalLevel');
+  const modalSteps = document.getElementById('modalSteps');
+  const modalMistake = document.getElementById('modalMistake');
+  const modalDoneBtn = document.getElementById('modalDoneBtn');
+  const prevExBtn = document.getElementById('prevExBtn');
+  const nextExBtn = document.getElementById('nextExBtn');
+
+  // Timer refs
+  const timerLabel = document.getElementById('timerLabel');
+  const timerDisplay = document.getElementById('timerDisplay');
+  const timerBarFill = document.getElementById('timerBarFill');
+  const timerStartBtn = document.getElementById('timerStartBtn');
+  const timerRestBtn = document.getElementById('timerRestBtn');
+  const timerResetBtn = document.getElementById('timerResetBtn');
+  const toastEl = document.getElementById('toast');
+
+  let currentCat = 'all';
+  let activeExId = null;
+
+  // Timer state
+  let timerInterval = null;
+  let timerTotal = 30;
+  let timerLeft = 30;
+  let timerRunning = false;
+  let isRestMode = false;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2100);
+  }
+
+  function playBeep(freq = 660, duration = 0.22) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.12, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function renderProgress() {
+    const done = getDoneSet();
+    const total = EXERCISES.length;
+    const count = done.size;
+    const pct = Math.round((count / total) * 100);
+    progressText.textContent = `إنجاز النهاردة: ${count} من ${total}`;
+    progressPct.textContent = `${pct}%`;
+    progressFill.style.width = `${pct}%`;
+    streakText.textContent = `🔥 أيام متتالية: ${calcStreak()}`;
+  }
+
+  function getFiltered() {
+    if (currentCat === 'all') return EXERCISES;
+    return EXERCISES.filter(e => e.cat === currentCat);
+  }
+
+  function renderCounts() {
+    document.getElementById('c-all').textContent = EXERCISES.length;
+    document.getElementById('c-full').textContent = EXERCISES.filter(e => e.cat === 'full').length;
+    document.getElementById('c-upper').textContent = EXERCISES.filter(e => e.cat === 'upper').length;
+    document.getElementById('c-lower').textContent = EXERCISES.filter(e => e.cat === 'lower').length;
+    document.getElementById('c-shoulder').textContent = EXERCISES.filter(e => e.cat === 'shoulder').length;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    const done = getDoneSet();
+    listTitle.textContent = `${CAT_INFO[currentCat].label} (${items.length})`;
+    shoulderNote.classList.toggle('show', currentCat === 'shoulder');
+
+    grid.innerHTML = '';
+    items.forEach(ex => {
+      const isDone = done.has(ex.id);
+      const card = document.createElement('div');
+      card.className = 'card' + (isDone ? ' done' : '');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      card.innerHTML = `
+        <div class="card-thumb">${getSvg(ex.svg)}</div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="card-title">${ex.title}</h3>
+          </div>
+          <p class="card-sub">${ex.subtitle}</p>
+          <div class="card-meta">
+            <span class="badge ${CAT_INFO[ex.cat].badge}">${CAT_INFO[ex.cat].label}</span>
+            <span class="badge-reps">${ex.reps} • ${ex.sets}</span>
+          </div>
+        </div>
+        <button class="check-btn" type="button" aria-label="${isDone ? 'إلغاء الإنجاز' : 'تحديد كمكتمل'}">✓</button>
+      `;
+
+      card.querySelector('.check-btn').addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        toggleDone(ex.id);
+      });
+
+      card.addEventListener('click', () => openModal(ex.id));
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          openModal(ex.id);
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  }
+
+  function formatSec(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function updateTimerUI() {
+    timerDisplay.textContent = formatSec(timerLeft);
+    const pct = timerTotal > 0 ? Math.max(0, (timerLeft / timerTotal) * 100) : 0;
+    timerBarFill.style.width = `${pct}%`;
+    timerBarFill.style.background = isRestMode ? '#38bdf8' : '#34d399';
+    timerLabel.textContent = isRestMode ? 'وقت الراحة 😌' : 'مؤقت التمرين';
+    timerStartBtn.textContent = timerRunning ? 'إيقاف مؤقت ⏸' : (timerLeft === 0 ? 'ابدأ تاني ▶' : 'ابدأ ▶');
+    timerStartBtn.classList.toggle('running', timerRunning);
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timerRunning = false;
+    updateTimerUI();
+  }
+
+  function resetTimer(seconds, rest = false) {
+    stopTimer();
+    isRestMode = rest;
+    timerTotal = seconds;
+    timerLeft = seconds;
+    updateTimerUI();
+  }
+
+  function startOrPauseTimer() {
+    if (timerRunning) {
+      stopTimer();
+      return;
+    }
+    if (timerLeft <= 0) {
+      timerLeft = timerTotal;
+    }
+    timerRunning = true;
+    playBeep(520, 0.12);
+    updateTimerUI();
+    timerInterval = setInterval(() => {
+      timerLeft--;
+      if (timerLeft <= 0) {
+        timerLeft = 0;
+        stopTimer();
+        playBeep(880, 0.35);
+        setTimeout(() => playBeep(1040, 0.3), 200);
+        showToast(isRestMode ? 'انتهت الراحة! كملي التمرين 💪' : 'خلص الوقت! عاش 👏');
+      } else {
+        if (timerLeft <= 3) playBeep(480, 0.08);
+        updateTimerUI();
+      }
+    }, 1000);
+  }
+
+  function updateModalDoneBtn() {
+    if (!activeExId) return;
+    const isDone = getDoneSet().has(activeExId);
+    modalDoneBtn.classList.toggle('completed', isDone);
+    modalDoneBtn.textContent = isDone ? 'مكتمل النهاردة ✓ (دوسي للإلغاء)' : 'تمام، خلصت التمرين ✓';
+  }
+
+  function openModal(id) {
+    const ex = EXERCISES.find(e => e.id === id);
+    if (!ex) return;
+    activeExId = id;
+
+    modalBadge.className = `badge ${CAT_INFO[ex.cat].badge}`;
+    modalBadge.textContent = CAT_INFO[ex.cat].label;
+    modalTitle.textContent = ex.title;
+    modalSubtitle.textContent = ex.subtitle;
+    modalStageSvg.innerHTML = getSvg(ex.svg);
+    modalSets.textContent = ex.sets;
+    modalReps.textContent = ex.reps;
+    modalLevel.textContent = ex.level;
+
+    modalSteps.innerHTML = '';
+    ex.steps.forEach(st => {
+      const li = document.createElement('li');
+      li.textContent = st;
+      modalSteps.appendChild(li);
+    });
+
+    modalMistake.textContent = ex.mistake;
+
+    const list = getFiltered();
+    const idx = list.findIndex(e => e.id === id);
+    prevExBtn.disabled = idx <= 0;
+    nextExBtn.disabled = idx === -1 || idx >= list.length - 1;
+
+    updateModalDoneBtn();
+    resetTimer(ex.seconds, false);
+
+    modalBackdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    stopTimer();
+    modalBackdrop.classList.remove('open');
+    document.body.style.overflow = '';
+    activeExId = null;
+  }
+
+  // Events
+  tabsEl.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.tab');
+    if (!btn) return;
+    tabsEl.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat = btn.dataset.cat;
+    renderList();
+  });
+
+  startFirstBtn.addEventListener('click', () => {
+    const list = getFiltered();
+    const done = getDoneSet();
+    const next = list.find(e => !done.has(e.id)) || list[0];
+    if (next) openModal(next.id);
+  });
+
+  resetDayBtn.addEventListener('click', () => {
+    if ((state.days[todayKey] || []).length === 0) {
+      showToast('اليوم متصفر فعلًا');
+      return;
+    }
+    state.days[todayKey] = [];
+    saveState();
+    renderProgress();
+    renderList();
+    if (activeExId) updateModalDoneBtn();
+    showToast('تم تصفير تقدم النهاردة');
+  });
+
+  closeModalBtn.addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', (ev) => {
+    if (ev.target === modalBackdrop) closeModal();
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+      closeModal();
+    }
+  });
+
+  timerStartBtn.addEventListener('click', startOrPauseTimer);
+  timerRestBtn.addEventListener('click', () => {
+    resetTimer(20, true);
+    startOrPauseTimer();
+  });
+  timerResetBtn.addEventListener('click', () => {
+    const ex = EXERCISES.find(e => e.id === activeExId);
+    if (ex) resetTimer(ex.seconds, false);
+  });
+
+  modalDoneBtn.addEventListener('click', () => {
+    if (!activeExId) return;
+    toggleDone(activeExId);
+  });
+
+  prevExBtn.addEventListener('click', () => {
+    const list = getFiltered();
+    const idx = list.findIndex(e => e.id === activeExId);
+    if (idx > 0) openModal(list[idx - 1].id);
+  });
+
+  nextExBtn.addEventListener('click', () => {
+    const list = getFiltered();
+    const idx = list.findIndex(e => e.id === activeExId);
+    if (idx >= 0 && idx < list.length - 1) openModal(list[idx + 1].id);
+  });
+
+  // Init
+  renderCounts();
+  renderProgress();
+  renderList();
+})();
+</script>
+</body>
+</html>
